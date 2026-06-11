@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AuthApp{% endblock %}
+{% block content %}
+<div class="card card--wide">
+  <div class="card__header">
+    <div class="avatar">{{ username[0].upper() }}</div>
+    <h1 class="card__title">You're in!</h1>
+    <p class="card__subtitle">Authenticated successfully</p>
+  </div>
+
+  <div class="info-box">
+    <div class="info-row">
+      <span class="info-label">Status</span>
+      <span class="badge badge--success">● Active</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Username</span>
+      <span class="info-value">{{ username }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Session</span>
+      <span class="info-value">Authenticated</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Access level</span>
+      <span class="info-value">Standard user</span>
+    </div>
+  </div>
+
+  <a class="btn btn--ghost" href="{{ url_for('logout') }}">Log out</a>
+</div>
+{% endblock %}
